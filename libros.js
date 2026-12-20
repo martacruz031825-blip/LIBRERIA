@@ -7,7 +7,7 @@ let libros = [
 function mostrarLibros() {
   let texto = "--- LIBROS ---\n";
   libros.forEach((libro, i) => {
-    let estado = libro.disponible ? "Disponible ✅" : `Prestado ❌ el ${libro.prestadoEl}`;
+    let estado = libro.disponible ? "Disponible " : `Prestado  el ${libro.prestadoEl}`;
     texto += `${i + 1}. ${libro.titulo} - ${libro.autor} | ${estado}\n`;
   });
   alert(texto);
@@ -39,7 +39,7 @@ while (opcionMenu !== "5") {
     if (!libro.disponible) {
       libro.disponible = true;
       libro.prestadoEl = null;
-      alert(`¡'${libro.titulo}' devuelto! Gracias 🙌`);
+      alert(`¡'${libro.titulo}' devuelto! Gracias `);
     } else {
       alert(`'${libro.titulo}' ya estaba disponible.`);
     }
@@ -47,11 +47,11 @@ while (opcionMenu !== "5") {
     let num = parseInt(prompt("¿Qué libro quieres consultar? (1, 2 o 3):")) - 1;
     let libro = libros[num];
     if (libro.disponible) {
-      alert(`'${libro.titulo}' está DISPONIBLE ✅`);
+      alert(`'${libro.titulo}' está DISPONIBLE `);
     } else {
-      alert(`'${libro.titulo}' está PRESTADO ❌ desde ${libro.prestadoEl}`);
+      alert(`'${libro.titulo}' está PRESTADO  desde ${libro.prestadoEl}`);
     }
   }
 }
 
-alert("¡Gracias por usar la librería! 📚");
+alert("¡Gracias por usar la librería!");
